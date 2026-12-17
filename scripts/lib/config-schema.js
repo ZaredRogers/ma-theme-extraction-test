@@ -133,8 +133,8 @@ const CONFIG_SCHEMA = {
 /**
  * Validate a single value against its schema definition
  *
- * @param {string} key - Field name
- * @param {*} value - Value to validate
+ * @param {string} key    - Field name
+ * @param {*}      value  - Value to validate
  * @param {Object} schema - Schema definition for this field
  * @return {string[]} Array of error messages (empty if valid)
  */
@@ -298,7 +298,7 @@ function buildCommandArgs(config) {
 /**
  * Build full command string for execution
  *
- * @param {Object} config - Configuration object
+ * @param {Object} config     - Configuration object
  * @param {string} scriptPath - Path to generate-theme.js (default: scripts/generate-theme.js)
  * @return {string} Full command string ready to execute
  */

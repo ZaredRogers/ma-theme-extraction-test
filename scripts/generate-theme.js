@@ -20,16 +20,14 @@ const Ajv = require('ajv');
 // Initialize JSON Schema validator
 const ajv = new Ajv({ allErrors: true });
 
-// Import shared configuration schema
-const { CONFIG_SCHEMA } = require('./lib/config-schema');
-
 const scaffoldDir = path.resolve(__dirname, '..');
+
 const outputDir = path.resolve(process.cwd(), 'output-theme');
 
 /**
  * Sanitize user input to prevent security vulnerabilities
- * @param input
- * @param type
+ * @param {string} input
+ * @param {string} type
  */
 function sanitizeInput(input, type = 'text') {
 	if (!input || typeof input !== 'string') {
@@ -127,13 +125,13 @@ function validateAgainstSchema(config) {
 		if (!valid) {
 			console.error('\n❌ Configuration validation errors:\n');
 			validate.errors.forEach((err) => {
-				const path = err.instancePath || 'root';
+				const fieldPath = err.instancePath || 'root';
 				const message = err.message;
 				const value =
 					err.params.limit !== undefined
 						? ` (got: ${JSON.stringify(err.data)})`
 						: '';
-				console.error(`  ${path}: ${message}${value}`);
+				console.error(`  ${fieldPath}: ${message}${value}`);
 			});
 			return false;
 		}
@@ -148,7 +146,7 @@ function validateAgainstSchema(config) {
 
 /**
  * Load configuration from JSON file
- * @param configPath
+ * @param {string} configPath
  */
 function loadConfig(configPath) {
 	try {
@@ -186,8 +184,8 @@ function loadConfig(configPath) {
 
 /**
  * Flatten nested config object to mustache variables
- * @param config
- * @param prefix
+ * @param {Object} config
+ * @param {string} prefix
  */
 function flattenConfig(config, prefix = '') {
 	const flattened = {};
@@ -244,7 +242,7 @@ try {
 				configData.description || argMap.description,
 				'text'
 			) || 'A WordPress block theme.',
-		'LightSpeedWP': author,
+		LightSpeedWP: author,
 		'https://lightspeedwp.agency/': authorUri,
 		'1.0.0':
 			sanitizeInput(configData.version || argMap.version, 'version') ||
@@ -252,12 +250,12 @@ try {
 		'https://example.com/theme':
 			sanitizeInput(configData.theme_uri || argMap.theme_uri, 'url') ||
 			'https://example.com/theme',
-		'6.5':
+		6.5:
 			sanitizeInput(
 				configData.min_wp_version || argMap.min_wp_version,
 				'version'
 			) || '6.5',
-		'6.7':
+		6.7:
 			sanitizeInput(
 				configData.tested_wp_version || argMap.tested_wp_version,
 				'version'
@@ -275,71 +273,49 @@ try {
 				configData.license_uri || argMap.license_uri,
 				'url'
 			) || 'https://www.gnu.org/licenses/gpl-2.0.html',
-		'https://github.com/LightSpeedWP/ma-theme':
-			sanitizeInput(
-				configData.theme_repo_url || argMap.theme_repo_url,
-				'url'
-			) || `https://github.com/${author}/${themeSlug}`,
-		'ma_theme': themeSlug.replace(/-/g, '_'),
+		ma_theme: themeSlug.replace(/-/g, '_'),
 		'https://wordpress.org/support/theme/ma-theme': `https://wordpress.org/support/theme/${themeSlug}`,
 		'support@lightspeedwp.agency': `support@${authorUri.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}`,
 		'security@lightspeedwp.agency': `security@${authorUri.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}`,
 		'contact@lightspeedwp.agency': `contact@${authorUri.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}`,
 		'https://github.com/LightSpeedWP/ma-theme/wiki': `https://github.com/${author}/${themeSlug}/wiki`,
-		'https://github.com/LightSpeedWP/ma-theme': `https://github.com/${author}/${themeSlug}`,
-		'https://lightspeedwp.agency/': authorUri,
-		'https://lightspeedwp.agency/': authorUri,
-		'https://lightspeedwp.agency/': authorUri,
+		'https://github.com/LightSpeedWP/ma-theme':
+			sanitizeInput(
+				configData.theme_repo_url || argMap.theme_repo_url,
+				'url'
+			) || `https://github.com/${author}/${themeSlug}`,
 		// Design system variables
-		'#0073aa':
-			configData.design_system_colors_primary_color || '#0073aa',
-		'#005177':
-			configData.design_system_colors_secondary_color || '#005177',
+		'#0073aa': configData.design_system_colors_primary_color || '#0073aa',
+		'#005177': configData.design_system_colors_secondary_color || '#005177',
 		'#ffffff':
 			configData.design_system_colors_background_color || '#ffffff',
-		'#1a1a1a':
-			configData.design_system_colors_text_color || '#1a1a1a',
-		'#ff6b35':
-			configData.design_system_colors_accent_color || '#ff6b35',
-		'#6c757d':
-			configData.design_system_colors_neutral_color || '#6c757d',
-		'system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif':
-			configData.design_system_typography_heading_font_family ||
-			"system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-		'System Font':
-			configData.design_system_typography_heading_font_name ||
-			'System Font',
-		'system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif':
+		'#1a1a1a': configData.design_system_colors_text_color || '#1a1a1a',
+		'#ff6b35': configData.design_system_colors_accent_color || '#ff6b35',
+		'#6c757d': configData.design_system_colors_neutral_color || '#6c757d',
+		"system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif":
 			configData.design_system_typography_body_font_family ||
 			"system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 		'System Font':
 			configData.design_system_typography_body_font_name || 'System Font',
-		'700':
-			configData.design_system_typography_heading_font_weight || '700',
-		'1.6':
-			configData.design_system_typography_body_line_height || '1.6',
-		'1.2':
-			configData.design_system_typography_heading_line_height || '1.2',
-		'600':
-			configData.design_system_typography_button_font_weight || '600',
-		'700':
+		1.6: configData.design_system_typography_body_line_height || '1.6',
+		1.2: configData.design_system_typography_heading_line_height || '1.2',
+		600: configData.design_system_typography_button_font_weight || '600',
+		700:
 			configData.design_system_typography_site_title_font_weight || '700',
-		'720px':
-			configData.design_system_layout_content_width || '720px',
-		'1200px':
-			configData.design_system_layout_wide_width || '1200px',
-		'720': (
-			configData.design_system_layout_content_width || '720px'
-		).replace(/[^\d]/g, ''),
-		'4px':
-			configData.content_button_border_radius || '4px',
+		'720px': configData.design_system_layout_content_width || '720px',
+		'1200px': configData.design_system_layout_wide_width || '1200px',
+		720: (configData.design_system_layout_content_width || '720px').replace(
+			/[^\d]/g,
+			''
+		),
+		'4px': configData.content_button_border_radius || '4px',
 		'...': configData.content_excerpt_more || '...',
 		'Skip to content':
 			configData.content_skip_link_text || 'Skip to content',
 	};
 
 	// Validate that placeholders aren't using defaults when user provided input
-	if (argMap.author && placeholders['LightSpeedWP'] === 'Author Name') {
+	if (argMap.author && placeholders.LightSpeedWP === 'Author Name') {
 		throw new Error('Invalid author name provided');
 	}
 
@@ -460,11 +436,12 @@ For more information, see:
 				const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
 				pkg.name = placeholders['ma-theme'];
 				pkg.version = placeholders['1.0.0'];
-				pkg.author = placeholders['LightSpeedWP'];
+				pkg.author = placeholders.LightSpeedWP;
 				pkg.license = placeholders['GPL-2.0-or-later'];
 				pkg.homepage = placeholders['https://example.com/theme'];
 				pkg.repository = pkg.repository || {};
-				pkg.repository.url = placeholders['https://github.com/LightSpeedWP/ma-theme'];
+				pkg.repository.url =
+					placeholders['https://github.com/LightSpeedWP/ma-theme'];
 				pkg.bugs = pkg.bugs || {};
 				pkg.bugs.url = `${placeholders['https://github.com/LightSpeedWP/ma-theme']}/issues`;
 				pkg.themeMeta = pkg.themeMeta || {};
@@ -483,7 +460,7 @@ For more information, see:
 				const composer = JSON.parse(
 					fs.readFileSync(composerPath, 'utf8')
 				);
-				const vendor = toPackageVendor(placeholders['LightSpeedWP']);
+				const vendor = toPackageVendor(placeholders.LightSpeedWP);
 				composer.name = `${vendor}/${placeholders['ma-theme']}`;
 				composer.version = placeholders['1.0.0'];
 				composer.description =
@@ -491,7 +468,7 @@ For more information, see:
 					`WordPress block theme: ${placeholders['Medical Academic Theme']}`;
 				composer.authors = [
 					{
-						name: placeholders['LightSpeedWP'],
+						name: placeholders.LightSpeedWP,
 						homepage: placeholders['https://lightspeedwp.agency/'],
 					},
 				];
@@ -525,10 +502,7 @@ For more information, see:
 					path.join(src, file),
 					path.join(
 						dest,
-						file.replace(
-							'ma-theme',
-							placeholders['ma-theme']
-						)
+						file.replace('ma-theme', placeholders['ma-theme'])
 					)
 				);
 			}
@@ -570,10 +544,7 @@ For more information, see:
 				path.join(scaffoldDir, file),
 				path.join(
 					outputDir,
-					file.replace(
-						'ma-theme',
-						placeholders['ma-theme']
-					)
+					file.replace('ma-theme', placeholders['ma-theme'])
 				)
 			);
 		}
@@ -598,7 +569,7 @@ Location: ${outputDir}
 Theme Details:
   Name: ${placeholders['Medical Academic Theme']}
   Slug: ${placeholders['ma-theme']}
-  Author: ${placeholders['LightSpeedWP']}
+  Author: ${placeholders.LightSpeedWP}
   Version: ${placeholders['1.0.0']}
 
 Next Steps:

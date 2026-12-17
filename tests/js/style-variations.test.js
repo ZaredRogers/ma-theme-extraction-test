@@ -8,7 +8,7 @@ const glob = require('glob');
 
 describe('Style Variations Validation', () => {
 	const stylesDir = path.join(__dirname, '..', '..', 'styles');
-	
+
 	// Get all JSON files in styles directory recursively
 	const styleFiles = glob.sync('**/*.json', { cwd: stylesDir });
 

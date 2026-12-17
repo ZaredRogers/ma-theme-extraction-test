@@ -76,8 +76,8 @@ const tempDir = path.join(scaffoldDir, '.lint-temp');
 
 /**
  * Copy and replace files
- * @param src
- * @param dest
+ * @param {string} src
+ * @param {string} dest
  */
 function copyAndReplace(src, dest) {
 	const stat = fs.statSync(src);

@@ -1,10 +1,10 @@
 /**
  * Figma Code Connect for CPD Activity Card
- * 
+ *
  * This file connects the Figma design to the WordPress block pattern implementation.
  * Design: https://www.figma.com/design/4x7b2gxbPg1xC1fQkOIzvP/Medical-Academic-Design-System?node-id=60-303
- * 
- * @fileoverview WordPress Block Pattern implementation using Gutenberg blocks
+ *
+ * @file WordPress Block Pattern implementation using Gutenberg blocks
  * @see patterns/card-cpd-activity.php
  */
 
@@ -12,16 +12,16 @@ import figma from '@figma/code-connect';
 
 /**
  * CPD Activity Card Component
- * 
+ *
  * A comprehensive card component for displaying CPD (Continuing Professional Development) activities.
- * 
+ *
  * Features:
  * - Cover uses post Featured Image with badges overlay
  * - Category link
  * - Activity title
  * - Duration metadata
  * - CTA button
- * 
+ *
  * Design tokens used:
  * - Colors: cta-core, brand-core, neutral-700, neutral-200, contrast, base
  * - Typography: font-size-100, 200, 300
@@ -30,10 +30,10 @@ import figma from '@figma/code-connect';
  * - Shadow: elevation-1
  */
 figma.connect(
-  'https://www.figma.com/design/4x7b2gxbPg1xC1fQkOIzvP/Medical-Academic-Design-System?node-id=60-303',
-  {
-    example: (props) => (
-      `<!-- wp:group {"metadata":{"name":"Card - CPD Activity"},"className":"is-style-cpd-card","layout":{"type":"default"}} -->
+	'https://www.figma.com/design/4x7b2gxbPg1xC1fQkOIzvP/Medical-Academic-Design-System?node-id=60-303',
+	{
+		example: (props) =>
+			`<!-- wp:group {"metadata":{"name":"Card - CPD Activity"},"className":"is-style-cpd-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-cpd-card">
 	<!-- wp:cover {"useFeaturedImage":${props.useFeaturedImage ?? true},"dimRatio":0,"minHeight":200,"minHeightUnit":"px","contentPosition":"bottom right","isUserOverlayColor":true,"style":{"border":{"radius":{"topLeft":"var:preset|radius|medium","topRight":"var:preset|radius|medium"}},"spacing":{"padding":{"top":"var:preset|spacing|10","right":"var:preset|spacing|10","bottom":"var:preset|spacing|10","left":"var:preset|spacing|10"}}}} -->
 	<div class="wp-block-cover is-position-bottom-right" style="padding-top:var(--wp--preset--spacing--10);padding-right:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10);padding-left:var(--wp--preset--spacing--10);min-height:200px;border-top-left-radius:var(--wp--preset--radius--medium);border-top-right-radius:var(--wp--preset--radius--medium)">
@@ -98,66 +98,65 @@ figma.connect(
 	</div>
 	<!-- /wp:group -->
 </div>
-<!-- /wp:group -->`
-    ),
-    props: {
-	/**
-	 * Use the post Featured Image inside the Cover block
-	 */
-	useFeaturedImage: figma.boolean('Use featured image', {
-		true: true,
-		false: false,
-	}),
-      
-      /**
-       * Points badge text (e.g., "2 points")
-       */
-      pointsBadge: figma.string('Badge text'),
-      
-      /**
-       * Category name and link
-       */
-      category: figma.string('Category text'),
-      categoryUrl: figma.string('Category link'),
-      
-      /**
-       * Activity title
-       */
-      title: figma.string('Title text'),
-      
-      /**
-       * Duration text (e.g., "1h")
-       */
-      duration: figma.string('Duration text'),
-      
-      /**
-       * CTA button text
-       */
-      ctaText: figma.string('Button text'),
-      ctaUrl: figma.string('Button link'),
-      
-      /**
-       * Component state
-       */
-      state: figma.enum('State', {
-        Default: 'default',
-        Hover: 'hover',
-      }),
-    },
-    variant: {
-      State: 'Default',
-    },
-    links: [
-      {
-        name: 'WordPress Pattern Documentation',
-        url: 'https://developer.wordpress.org/block-editor/reference-guides/block-api/block-patterns/',
-      },
-      {
-        name: 'Theme JSON Reference',
-        url: 'https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-json/',
-      },
-    ],
-  }
+<!-- /wp:group -->`,
+		props: {
+			/**
+			 * Use the post Featured Image inside the Cover block
+			 */
+			useFeaturedImage: figma.boolean('Use featured image', {
+				true: true,
+				false: false,
+			}),
+
+			/**
+			 * Points badge text (e.g., "2 points")
+			 */
+			pointsBadge: figma.string('Badge text'),
+
+			/**
+			 * Category name and link
+			 */
+			category: figma.string('Category text'),
+			categoryUrl: figma.string('Category link'),
+
+			/**
+			 * Activity title
+			 */
+			title: figma.string('Title text'),
+
+			/**
+			 * Duration text (e.g., "1h")
+			 */
+			duration: figma.string('Duration text'),
+
+			/**
+			 * CTA button text
+			 */
+			ctaText: figma.string('Button text'),
+			ctaUrl: figma.string('Button link'),
+
+			/**
+			 * Component state
+			 */
+			state: figma.enum('State', {
+				Default: 'default',
+				Hover: 'hover',
+			}),
+		},
+		variant: {
+			State: 'Default',
+		},
+		links: [
+			{
+				name: 'WordPress Pattern Documentation',
+				url: 'https://developer.wordpress.org/block-editor/reference-guides/block-api/block-patterns/',
+			},
+			{
+				name: 'Theme JSON Reference',
+				url: 'https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-json/',
+			},
+		],
+	}
 );
 
 export default figma;

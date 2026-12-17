@@ -20,6 +20,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Placeholder for upcoming changes
 
+## [1.0.1] - 2026-12-17
+
+### Added
+
+- Committed `package-lock.json` so CI installs are reproducible (`.gitignore` no longer excludes lockfiles).
+- Declared `react`/`react-dom` 18 and `@playwright/test` as devDependencies to satisfy peer requirements, and `@wordpress/block-library` for the Sass block-style imports.
+
+### Changed
+
+- Renamed the ESLint config to `.eslintrc.js` and referenced the WordPress plugin configs as `plugin:@wordpress/eslint-plugin/...` so linting actually uses the project config; aligned the e2e override with the shared formatting rules and enabled Jest globals for test helpers.
+- Updated GitHub Actions workflows to Node.js 24 (matching `.nvmrc`) and removed the unused `wp-version` matrix dimension.
+
+### Fixed
+
+- Fixed webpack Sass imports of WordPress block styles (`~` specifiers and missing package).
+- Replaced unresolved `{{theme_slug}}` mustache placeholders in `src/js/theme.js`, `src/js/editor.js` and `tests/test-theme-setup.php`.
+- Fixed unescaped quotes and duplicate object keys in `scripts/generate-theme.js` and `scripts/test-placeholders.js`, and a broken URL-key map that caused Babel parse errors.
+- Restored YAML validity of `.github/workflows/ci.yml` (truncated artifact step) and `agent-workflow.yml` (duplicate `on:` key).
+- Added the `json-summary` coverage reporter so the JS coverage gate in `code-quality.yml` can read its input, and pointed it at existing npm scripts.
+
+### Removed
+
+- Removed `.github/workflows/deploy.yml`: invalid YAML (never ran), unreplaced `{{github_org}}`/`{{ theme_slug }}` mustache, a WordPress *plugin* deploy action in a theme repo, and duplicate of `deploy-wporg.yml`.
+
 ## [1.0.0] - 2025-12-11
 
 ### Added

@@ -32,9 +32,6 @@ function getAllMarkdownFiles(dir, fileList = []) {
 	const files = fs.readdirSync(dir);
 
 	files.forEach((file) => {
-		const filePath = path.join(dir, file);
-		const stat = fs.statSync(filePath);
-
 		// Skip node_modules, vendor, .git, tmp, and other build directories
 		if (
 			file === 'node_modules' ||
@@ -49,6 +46,9 @@ function getAllMarkdownFiles(dir, fileList = []) {
 		) {
 			return;
 		}
+
+		const filePath = path.join(dir, file);
+		const stat = fs.statSync(filePath);
 
 		if (stat.isDirectory()) {
 			getAllMarkdownFiles(filePath, fileList);
@@ -194,7 +194,7 @@ function generateReport(allFrontmatter, graph) {
 	console.log('File,Reference Count,References,Circular,Recommendation');
 
 	allFrontmatter.forEach((item) => {
-		const { filePath, data, hasError } = item;
+		const { filePath, hasError } = item;
 
 		if (hasError) {
 			console.log(`"${filePath}",ERROR,,,ERROR`);

@@ -78,6 +78,8 @@ function header(text) {
  *
  * This uses the public REST endpoint so we do not need extra dependencies.
  * The fetch call is mockable in tests and relies on GEMINI_API_KEY.
+ * @param {string} prompt
+ * @param {Object} options
  */
 async function callGemini(prompt, options = {}) {
 	if (!checkConfiguration()) {
@@ -186,6 +188,7 @@ function checkConfiguration() {
 
 /**
  * Interactive chat session
+ * @param {Object} options
  */
 async function chatSession(options = {}) {
 	header('Gemini Agent - Interactive Chat');
@@ -248,6 +251,8 @@ async function chatSession(options = {}) {
 
 /**
  * Generate code using Gemini
+ * @param {string} type
+ * @param {Object} options
  */
 async function generateCode(type, options = {}) {
 	header(`Gemini Agent - Generate ${type}`);
@@ -290,6 +295,8 @@ Respond with the raw code only.`;
 
 /**
  * Refactor code using Gemini
+ * @param {string} filePath
+ * @param {Object} options
  */
 async function refactorCode(filePath, options = {}) {
 	header(`Gemini Agent - Refactor ${filePath}`);
@@ -322,6 +329,8 @@ Return the improved code.\n\n${code.substring(0, 6000)}`;
 
 /**
  * Explain code using Gemini
+ * @param {string} filePath
+ * @param {Object} options
  */
 async function explainCode(filePath, options = {}) {
 	header(`Gemini Agent - Explain ${filePath}`);
@@ -353,6 +362,8 @@ Highlight important functions, hooks, and potential risks.\n\n${code.substring(0
 
 /**
  * Generate tests using Gemini
+ * @param {string} filePath
+ * @param {Object} options
  */
 async function generateTests(filePath, options = {}) {
 	header(`Gemini Agent - Generate Tests for ${filePath}`);
@@ -372,12 +383,12 @@ async function generateTests(filePath, options = {}) {
 
 	// Determine test framework based on file type
 	const ext = path.extname(filePath);
-	const framework =
-		ext === '.php'
-			? 'PHPUnit'
-			: ext === '.js'
-				? 'Jest'
-				: 'Playwright (E2E)';
+	let framework = 'Playwright (E2E)';
+	if (ext === '.php') {
+		framework = 'PHPUnit';
+	} else if (ext === '.js') {
+		framework = 'Jest';
+	}
 
 	const prompt = `Generate ${framework} tests for the following file.
 Focus on critical paths, error handling, and edge cases.

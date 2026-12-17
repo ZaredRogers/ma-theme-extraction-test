@@ -9,17 +9,24 @@ const glob = require('glob');
 describe('theme.json Schema Validation', () => {
 	const themeJsonPath = path.join(__dirname, '..', '..', 'theme.json');
 	const stylesDir = path.join(__dirname, '..', '..', 'styles');
-	
+
 	// Get all JSON files in styles directory recursively
-	const styleFiles = glob.sync('**/*.json', { cwd: stylesDir }).map(file => path.join(stylesDir, file));
-	
+	const styleFiles = glob
+		.sync('**/*.json', { cwd: stylesDir })
+		.map((file) => path.join(stylesDir, file));
+
 	// Add theme.json to the list of files to test
 	const allFiles = [themeJsonPath, ...styleFiles];
 
-	allFiles.forEach(filePath => {
-		const fileName = path.relative(path.join(__dirname, '..', '..'), filePath);
-		const isPartial = fileName.includes('styles/blocks/') || fileName.includes('styles/sections/');
-		
+	allFiles.forEach((filePath) => {
+		const fileName = path.relative(
+			path.join(__dirname, '..', '..'),
+			filePath
+		);
+		const isPartial =
+			fileName.includes('styles/blocks/') ||
+			fileName.includes('styles/sections/');
+
 		describe(`Validating ${fileName}`, () => {
 			let themeJson;
 
@@ -41,7 +48,7 @@ describe('theme.json Schema Validation', () => {
 					expect(themeJson.version).toBe(3);
 				});
 			}
-			
+
 			describe('Settings section', () => {
 				test('settings section exists', () => {
 					// Settings is optional in style variations but if present should be object
@@ -52,19 +59,27 @@ describe('theme.json Schema Validation', () => {
 
 				test('has color settings', () => {
 					if (themeJson.settings?.color) {
-						expect(themeJson.settings.color).toHaveProperty('palette');
-						expect(Array.isArray(themeJson.settings.color.palette)).toBe(true);
+						expect(themeJson.settings.color).toHaveProperty(
+							'palette'
+						);
+						expect(
+							Array.isArray(themeJson.settings.color.palette)
+						).toBe(true);
 
 						// Validate palette structure
 						if (themeJson.settings.color.palette.length > 0) {
-							themeJson.settings.color.palette.forEach((color) => {
-								expect(color).toHaveProperty('slug');
-								expect(color).toHaveProperty('color');
-								expect(color).toHaveProperty('name');
-								expect(typeof color.slug).toBe('string');
-								expect(typeof color.color).toBe('string');
-								expect(color.color).toMatch(/^#[0-9A-Fa-f]{6}$|^{{.*}}$/);
-							});
+							themeJson.settings.color.palette.forEach(
+								(color) => {
+									expect(color).toHaveProperty('slug');
+									expect(color).toHaveProperty('color');
+									expect(color).toHaveProperty('name');
+									expect(typeof color.slug).toBe('string');
+									expect(typeof color.color).toBe('string');
+									expect(color.color).toMatch(
+										/^#[0-9A-Fa-f]{6}$|^{{.*}}$/
+									);
+								}
+							);
 						}
 					}
 				});
@@ -93,7 +108,9 @@ describe('theme.json Schema Validation', () => {
 						const spacing = themeJson.settings.spacing;
 
 						if (spacing.spacingSizes) {
-							expect(Array.isArray(spacing.spacingSizes)).toBe(true);
+							expect(Array.isArray(spacing.spacingSizes)).toBe(
+								true
+							);
 							spacing.spacingSizes.forEach((size) => {
 								expect(size).toHaveProperty('slug');
 								expect(size).toHaveProperty('size');
@@ -177,7 +194,9 @@ describe('theme.json Schema Validation', () => {
 			describe('Template Parts', () => {
 				test('templateParts section is valid', () => {
 					if (themeJson.templateParts) {
-						expect(Array.isArray(themeJson.templateParts)).toBe(true);
+						expect(Array.isArray(themeJson.templateParts)).toBe(
+							true
+						);
 
 						themeJson.templateParts.forEach((part) => {
 							expect(part).toHaveProperty('name');
@@ -202,14 +221,15 @@ describe('theme.json Schema Validation', () => {
 
 						Object.keys(themeJson.customTemplates).forEach(
 							(templateKey) => {
-								const template = themeJson.customTemplates[templateKey];
+								const template =
+									themeJson.customTemplates[templateKey];
 								expect(template).toHaveProperty('title');
 								expect(typeof template.title).toBe('string');
 
 								if (template.postTypes) {
-									expect(Array.isArray(template.postTypes)).toBe(
-										true
-									);
+									expect(
+										Array.isArray(template.postTypes)
+									).toBe(true);
 								}
 							}
 						);
@@ -250,9 +270,10 @@ describe('theme.json Schema Validation', () => {
 			describe('Font size validation', () => {
 				test('font size slugs are unique', () => {
 					if (themeJson.settings?.typography?.fontSizes) {
-						const slugs = themeJson.settings.typography.fontSizes.map(
-							(f) => f.slug
-						);
+						const slugs =
+							themeJson.settings.typography.fontSizes.map(
+								(f) => f.slug
+							);
 						const uniqueSlugs = new Set(slugs);
 						expect(slugs.length).toBe(uniqueSlugs.size);
 					}
@@ -260,9 +281,13 @@ describe('theme.json Schema Validation', () => {
 
 				test('font sizes have valid units', () => {
 					if (themeJson.settings?.typography?.fontSizes) {
-						themeJson.settings.typography.fontSizes.forEach((size) => {
-							expect(size.size).toMatch(/(px|em|rem|%|vw|vh)$/);
-						});
+						themeJson.settings.typography.fontSizes.forEach(
+							(size) => {
+								expect(size.size).toMatch(
+									/(px|em|rem|%|vw|vh)$/
+								);
+							}
+						);
 					}
 				});
 			});
@@ -270,9 +295,10 @@ describe('theme.json Schema Validation', () => {
 			describe('Spacing scale validation', () => {
 				test('spacing slugs are unique', () => {
 					if (themeJson.settings?.spacing?.spacingSizes) {
-						const slugs = themeJson.settings.spacing.spacingSizes.map(
-							(s) => s.slug
-						);
+						const slugs =
+							themeJson.settings.spacing.spacingSizes.map(
+								(s) => s.slug
+							);
 						const uniqueSlugs = new Set(slugs);
 						expect(slugs.length).toBe(uniqueSlugs.size);
 					}
@@ -280,9 +306,13 @@ describe('theme.json Schema Validation', () => {
 
 				test('spacing sizes have valid units', () => {
 					if (themeJson.settings?.spacing?.spacingSizes) {
-						themeJson.settings.spacing.spacingSizes.forEach((size) => {
-							expect(size.size).toMatch(/(px|em|rem|%|vw|vh)$/);
-						});
+						themeJson.settings.spacing.spacingSizes.forEach(
+							(size) => {
+								expect(size.size).toMatch(
+									/(px|em|rem|%|vw|vh)$/
+								);
+							}
+						);
 					}
 				});
 			});

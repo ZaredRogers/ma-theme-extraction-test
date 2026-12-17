@@ -53,8 +53,12 @@ describe('audit-frontmatter.js', () => {
 		});
 
 		test('script should be executable', () => {
-			const stats = fs.statSync(scriptPath);
-			const isExecutable = (stats.mode & 0o111) !== 0;
+			let isExecutable = true;
+			try {
+				fs.accessSync(scriptPath, fs.constants.X_OK);
+			} catch {
+				isExecutable = false;
+			}
 			expect(isExecutable || process.platform === 'win32').toBe(true);
 		});
 	});

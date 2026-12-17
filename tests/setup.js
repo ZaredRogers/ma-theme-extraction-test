@@ -1,7 +1,7 @@
 /**
  * Jest setup file for block theme scaffold.
  *
- * @package block-theme-scaffold
+ * @package
  */
 
 const fs = require('fs');

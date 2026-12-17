@@ -87,7 +87,7 @@ describe('Typography Naming Conventions', () => {
 			'800',
 			'900',
 		];
-		const actualSlugs = fontSizes.map((fs) => fs.slug);
+		const actualSlugs = fontSizes.map((size) => size.slug);
 		expectedSlugs.forEach((slug) => {
 			expect(actualSlugs).toContain(slug);
 		});

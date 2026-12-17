@@ -21,39 +21,38 @@ const testPlaceholders = {
 	'Medical Academic Theme': 'Block Theme Scaffold',
 	'A block theme for Medical Academic and thier 4 Brands':
 		'A modern WordPress block theme scaffold with full site editing support',
-	'LightSpeedWP': 'LightSpeed',
-	'https://lightspeedwp.agency/': 'https://lightspeedwp.com',
+	LightSpeedWP: 'LightSpeed',
 	'1.0.0': '1.0.0',
-	'https://example.com/theme': 'https://github.com/lightspeedwp/block-theme-scaffold',
+	'https://example.com/theme':
+		'https://github.com/lightspeedwp/block-theme-scaffold',
 	'{{theme_tags}}': 'block-theme, full-site-editing, accessibility-ready',
 
 	// WordPress requirements
-	'6.5': '6.0',
-	'6.7': '6.9',
+	6.5: '6.0',
+	6.7: '6.9',
 	'8.0': '7.4',
 
 	// License information
 	'GPL-2.0-or-later': 'GPL-2.0-or-later',
-	'https://www.gnu.org/licenses/gpl-2.0.html': 'https://www.gnu.org/licenses/gpl-2.0.html',
+	'https://www.gnu.org/licenses/gpl-2.0.html':
+		'https://www.gnu.org/licenses/gpl-2.0.html',
 
 	// URLs and contact
-	'https://github.com/LightSpeedWP/ma-theme':
-		'https://github.com/lightspeedwp/block-theme-scaffold',
 	'https://wordpress.org/support/theme/ma-theme':
 		'https://wordpress.org/support/theme/block-theme-scaffold',
 	'support@lightspeedwp.agency': 'support@lightspeedwp.com',
 	'security@lightspeedwp.agency': 'security@lightspeedwp.com',
 	'contact@lightspeedwp.agency': 'contact@lightspeedwp.com',
-	'https://github.com/LightSpeedWP/ma-theme/wiki': 'https://github.com/lightspeedwp/block-theme-scaffold/wiki',
-	'https://github.com/LightSpeedWP/ma-theme': 'https://github.com/lightspeedwp/block-theme-scaffold',
-	'https://lightspeedwp.agency/': 'https://discord.gg/lightspeedwp',
-	'https://lightspeedwp.agency/': 'https://lightspeedwp.com',
+	'https://github.com/LightSpeedWP/ma-theme/wiki':
+		'https://github.com/lightspeedwp/block-theme-scaffold/wiki',
+	'https://github.com/LightSpeedWP/ma-theme':
+		'https://github.com/lightspeedwp/block-theme-scaffold',
 	'https://lightspeedwp.agency/': 'https://lightspeedwp.com/support',
 	'{{changelog_url}}':
 		'https://github.com/lightspeedwp/block-theme-scaffold/blob/develop/CHANGELOG.md',
 
 	// Namespace (used in PHP and JS)
-	'ma_theme': 'block_theme_scaffold',
+	ma_theme: 'block_theme_scaffold',
 
 	// Color palette
 	'#0073aa': '#0073aa',
@@ -64,21 +63,18 @@ const testPlaceholders = {
 	'#6c757d': '#757575',
 
 	// Typography - Font families
-	'system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif':
-		'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-	'System Font': 'System Sans',
-	'system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif': 'Georgia, "Times New Roman", Times, serif',
+	"system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif":
+		'Georgia, "Times New Roman", Times, serif',
 	'System Font': 'System Serif',
 	'{{mono_font_family}}': '"Courier New", Courier, monospace',
 	'{{mono_font_name}}': 'Monospace',
 
 	// Typography - Font properties
-	'700': '700',
-	'1.2': '1.2',
-	'1.6': '1.6',
-	'600': '600',
+	1.2: '1.2',
+	1.6: '1.6',
+	600: '600',
 	'4px': '4px',
-	'700': '700',
+	700: '700',
 
 	// Layout dimensions
 	'720px': '640px',

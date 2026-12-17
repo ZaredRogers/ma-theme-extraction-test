@@ -17,8 +17,12 @@ describe('agent-script.js', () => {
 		});
 
 		test('script should be executable or on Windows', () => {
-			const stats = fs.statSync(scriptPath);
-			const isExecutable = (stats.mode & 0o111) !== 0;
+			let isExecutable = true;
+			try {
+				fs.accessSync(scriptPath, fs.constants.X_OK);
+			} catch {
+				isExecutable = false;
+			}
 			// On Windows, executable bit is not relevant
 			// On Unix-like systems, check if executable or can be run with node
 			const canExecute = process.platform === 'win32' || isExecutable;

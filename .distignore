@@ -46,7 +46,7 @@ composer.lock
 webpack.config.js
 postcss.config.js
 stylelint.config.js
-eslint.config.js
+.eslintrc.js
 jest.config.js
 playwright.config.js
 phpunit.xml

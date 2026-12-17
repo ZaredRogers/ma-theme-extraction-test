@@ -13,13 +13,13 @@
  * @since 1.0.0
  */
 
-$heading_text     = esc_html__( 'Page Not Found', 'ma-theme' );
-$description_text = esc_html__( 'Sorry, the page you are looking for could not be found. Try searching for it below or browse our recent posts.', 'ma-theme' );
-$search_label     = esc_html__( 'Search', 'ma-theme' );
-$search_placeholder = esc_html__( 'Search the site...', 'ma-theme' );
+$heading_text         = esc_html__( 'Page Not Found', 'ma-theme' );
+$description_text     = esc_html__( 'Sorry, the page you are looking for could not be found. Try searching for it below or browse our recent posts.', 'ma-theme' );
+$search_label         = esc_html__( 'Search', 'ma-theme' );
+$search_placeholder   = esc_html__( 'Search the site...', 'ma-theme' );
 $recent_posts_heading = esc_html__( 'Recent Posts', 'ma-theme' );
 $homepage_button_text = esc_html__( 'Go to Homepage', 'ma-theme' );
-$no_posts_text    = esc_html__( 'No posts available.', 'ma-theme' );
+$no_posts_text        = esc_html__( 'No posts available.', 'ma-theme' );
 ?>
 <!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)" role="main" aria-labelledby="error-title">

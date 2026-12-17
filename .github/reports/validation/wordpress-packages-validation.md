@@ -133,7 +133,7 @@ All configuration files are present and correctly integrated with WordPress pack
 }
 ```
 
-### 2. `.eslint.config.cjs`
+### 2. `.eslintrc.js`
 
 ✅ Verified
 
@@ -296,7 +296,7 @@ Block-Plugin Packages:    0 (removed)
 
 ```
 ✅ .babelrc.json               created
-✅ .eslint.config.cjs          verified
+✅ .eslintrc.js          verified
 ✅ .stylelint.config.cjs       verified
 ✅ .prettier.config.cjs        verified
 ✅ .postcss.config.cjs         updated
@@ -397,7 +397,7 @@ Block-Plugin Packages:    0 (removed)
 | Config File | Primary Packages | Secondary Packages |
 |-------------|------------------|-------------------|
 | .babelrc.json | @wordpress/babel-preset-default | @wordpress/babel-plugin-makepot |
-| .eslint.config.cjs | @wordpress/eslint-plugin | - |
+| .eslintrc.js | @wordpress/eslint-plugin | - |
 | .stylelint.config.cjs | @wordpress/stylelint-config | - |
 | .prettier.config.cjs | @wordpress/prettier-config | - |
 | .postcss.config.cjs | @wordpress/postcss-plugins-preset, @wordpress/postcss-themes | - |
