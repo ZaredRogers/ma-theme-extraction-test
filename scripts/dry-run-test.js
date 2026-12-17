@@ -34,8 +34,8 @@ const logStream = fs.createWriteStream(logFile, { flags: 'a' });
 
 /**
  * Log function
- * @param level
- * @param message
+ * @param {string} level
+ * @param {string} message
  */
 function dryRunLog(level, message) {
 	const entry = `[${new Date().toISOString()}] [${level}] ${message}\n`;
@@ -61,8 +61,8 @@ const colors = {
 
 /**
  * Log with color
- * @param message
- * @param color
+ * @param {string} message
+ * @param {string} color
  */
 function log(message, color = 'reset') {
 	console.log(`${colors[color]}${message}${colors.reset}`);
@@ -152,7 +152,7 @@ function getTargetFiles() {
 
 /**
  * Create backup of files
- * @param files
+ * @param {string[]} files
  */
 function backupFiles(files) {
 	const backupDir = path.resolve(__dirname, '..', '.dry-run-backup');
@@ -184,7 +184,7 @@ function backupFiles(files) {
 
 /**
  * Replace mustache variables in files
- * @param files
+ * @param {string[]} files
  */
 function replaceInFiles(files) {
 	files.forEach((filePath) => {
@@ -196,7 +196,7 @@ function replaceInFiles(files) {
 
 /**
  * Restore files from backup
- * @param backupMap
+ * @param {Object} backupMap
  */
 function restoreFiles(backupMap) {
 	Object.entries(backupMap).forEach(([originalPath, backupPath]) => {
@@ -214,8 +214,8 @@ function restoreFiles(backupMap) {
 
 /**
  * Run a command
- * @param command
- * @param description
+ * @param {string} command
+ * @param {string} description
  */
 function runCommand(command, description) {
 	log(`\n🔄 ${description}...`, 'cyan');

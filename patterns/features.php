@@ -12,14 +12,14 @@
  * @since 1.0.0
  */
 
-$section_title    = esc_html__( 'Our Features', 'ma-theme' );
-$section_desc     = esc_html__( 'Discover what makes us different and why customers choose us.', 'ma-theme' );
-$feature_1_title  = esc_html__( 'Fast Performance', 'ma-theme' );
-$feature_1_desc   = esc_html__( 'Optimized for speed and efficiency, delivering the best experience for your users.', 'ma-theme' );
-$feature_2_title  = esc_html__( 'Easy to Use', 'ma-theme' );
-$feature_2_desc   = esc_html__( 'Intuitive design and simple setup process to get you started quickly.', 'ma-theme' );
-$feature_3_title  = esc_html__( 'Reliable Support', 'ma-theme' );
-$feature_3_desc   = esc_html__( 'Our dedicated support team is here to help you every step of the way.', 'ma-theme' );
+$section_title   = esc_html__( 'Our Features', 'ma-theme' );
+$section_desc    = esc_html__( 'Discover what makes us different and why customers choose us.', 'ma-theme' );
+$feature_1_title = esc_html__( 'Fast Performance', 'ma-theme' );
+$feature_1_desc  = esc_html__( 'Optimized for speed and efficiency, delivering the best experience for your users.', 'ma-theme' );
+$feature_2_title = esc_html__( 'Easy to Use', 'ma-theme' );
+$feature_2_desc  = esc_html__( 'Intuitive design and simple setup process to get you started quickly.', 'ma-theme' );
+$feature_3_title = esc_html__( 'Reliable Support', 'ma-theme' );
+$feature_3_desc  = esc_html__( 'Our dedicated support team is here to help you every step of the way.', 'ma-theme' );
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">

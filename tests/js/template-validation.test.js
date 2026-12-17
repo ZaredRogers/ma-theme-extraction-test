@@ -82,7 +82,8 @@ describe('Theme Template Validation', () => {
 
 				// Check for opening block comments
 				const openings = (content.match(/<!-- wp:/g) || []).length;
-				const closings = (content.match(/\/-->|<!-- \/wp:/g) || []).length;
+				const closings = (content.match(/\/-->|<!-- \/wp:/g) || [])
+					.length;
 
 				expect(openings).toBeGreaterThan(0);
 				expect(openings).toBe(closings);

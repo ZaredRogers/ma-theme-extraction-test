@@ -20,7 +20,7 @@ module.exports = {
 		'!src/**/*.stories.{js,jsx}',
 	],
 	coverageDirectory: 'coverage',
-	coverageReporters: ['text', 'lcov', 'html'],
+	coverageReporters: ['text', 'lcov', 'html', 'json-summary'],
 	moduleNameMapper: {
 		'\\.(css|scss|sass)$': '<rootDir>/tests/__mocks__/styleMock.js',
 		'\\.(jpg|jpeg|png|gif|svg)$': '<rootDir>/tests/__mocks__/fileMock.js',

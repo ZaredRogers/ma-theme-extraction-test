@@ -10,20 +10,20 @@ import { __ } from '@wordpress/i18n';
 import { speak } from '@wordpress/a11y';
 
 // Register custom block styles in the editor
-wp.domReady( function () {
+wp.domReady(function () {
 	// Announce action to screen readers using @wordpress/a11y
-	speak( __( 'Editor enhancements initializing', 'ma-theme' ) );
+	speak(__('Editor enhancements initializing', 'ma-theme'));
 
 	// Unregister unwanted core block styles
-	wp.blocks.unregisterBlockStyle( 'core/quote', 'large' );
-	wp.blocks.unregisterBlockStyle( 'core/separator', 'wide' );
-	wp.blocks.unregisterBlockStyle( 'core/separator', 'dots' );
+	wp.blocks.unregisterBlockStyle('core/quote', 'large');
+	wp.blocks.unregisterBlockStyle('core/separator', 'wide');
+	wp.blocks.unregisterBlockStyle('core/separator', 'dots');
 
 	// Register custom block variations
-	wp.blocks.registerBlockVariation( 'core/group', {
+	wp.blocks.registerBlockVariation('core/group', {
 		name: 'ma-theme-card',
-		title: __( 'Medical Academic Theme Card', 'ma-theme' ),
-		description: __( 'A styled card container', 'ma-theme' ),
+		title: __('Medical Academic Theme Card', 'ma-theme'),
+		description: __('A styled card container', 'ma-theme'),
 		category: 'design',
 		icon: 'admin-page',
 		attributes: {
@@ -39,35 +39,35 @@ wp.domReady( function () {
 				},
 			},
 		},
-	} );
+	});
 
 	// Add custom formatting options
-	wp.richText.registerFormatType( 'ma-theme/highlight', {
-		title: __( 'Highlight', 'ma-theme' ),
+	wp.richText.registerFormatType('ma-theme/highlight', {
+		title: __('Highlight', 'ma-theme'),
 		tagName: 'mark',
 		className: 'highlight',
-		edit( { isActive, value, onChange } ) {
+		edit({ isActive, value, onChange }) {
 			return wp.element.createElement(
 				wp.blockEditor.RichTextToolbarButton,
 				{
 					icon: 'admin-appearance',
-					title: __( 'Highlight', 'ma-theme' ),
+					title: __('Highlight', 'ma-theme'),
 					onClick() {
 						onChange(
-							wp.richText.toggleFormat( value, {
+							wp.richText.toggleFormat(value, {
 								type: 'ma-theme/highlight',
-							} )
+							})
 						);
 					},
 					isActive,
 				}
 			);
 		},
-	} );
-} );
+	});
+});
 
 // Editor theme utilities
-const {{theme_slug|camelCase}}Editor = {
+const maThemeEditor = {
 	/**
 	 * Add custom classes to blocks based on attributes
 	 */
@@ -77,8 +77,8 @@ const {{theme_slug|camelCase}}Editor = {
 		addFilter(
 			'blocks.getSaveContent.extraProps',
 			'ma-theme/add-block-classes',
-			( props, blockType, attributes ) => {
-				if ( blockType.name === 'core/group' && attributes.className ) {
+			(props, blockType, attributes) => {
+				if (blockType.name === 'core/group' && attributes.className) {
 					props.className = attributes.className;
 				}
 				return props;
@@ -94,20 +94,17 @@ const {{theme_slug|camelCase}}Editor = {
 		const { PluginSidebar } = wp.editPost;
 		const { PanelBody } = wp.components;
 
-		const {{theme_slug|camelCase}}Sidebar = () => {
+		const maThemeSidebar = () => {
 			return wp.element.createElement(
 				PluginSidebar,
 				{
 					name: 'ma-theme-sidebar',
-					title: __(
-						'Medical Academic Theme Settings',
-						'ma-theme'
-					),
+					title: __('Medical Academic Theme Settings', 'ma-theme'),
 					icon: 'admin-appearance',
 				},
 				wp.element.createElement(
 					PanelBody,
-					{ title: __( 'Theme Options', 'ma-theme' ) },
+					{ title: __('Theme Options', 'ma-theme') },
 					wp.element.createElement(
 						'p',
 						null,
@@ -120,14 +117,14 @@ const {{theme_slug|camelCase}}Editor = {
 			);
 		};
 
-		registerPlugin( 'ma-theme-sidebar', {
-			render: {{theme_slug|camelCase}}Sidebar,
-		} );
+		registerPlugin('ma-theme-sidebar', {
+			render: maThemeSidebar,
+		});
 	},
 };
 
 // Initialize editor enhancements
-wp.domReady( function () {
-	{{theme_slug|camelCase}}Editor.addBlockClasses();
-	{{theme_slug|camelCase}}Editor.customizeSidebar();
-} );
+wp.domReady(function () {
+	maThemeEditor.addBlockClasses();
+	maThemeEditor.customizeSidebar();
+});

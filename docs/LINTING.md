@@ -36,7 +36,7 @@ flowchart LR
 
 | Tool | Config | Coverage |
 |------|--------|----------|
-| **ESLint** | `.eslint.config.cjs` | `src/js/**/*.js` |
+| **ESLint** | `.eslintrc.js` | `src/js/**/*.js` |
 | **Stylelint** | `.stylelint.config.cjs` | `src/css/**/*.scss` |
 | **PHPCS** | `phpcs.xml` | `inc/**/*.php`, `functions.php` |
 
@@ -115,7 +115,7 @@ node scripts/test-placeholders.js json
 ---
 
 **Resources:**
-- [ESLint Config](../.eslint.config.cjs)
+- [ESLint Config](../.eslintrc.js)
 - [Stylelint Config](../.stylelint.config.cjs)
 - [PHPCS Config](../phpcs.xml)
 - [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/)

@@ -32,8 +32,8 @@ class Test_Theme_Setup extends WP_UnitTestCase {
 	 * Test theme version constant is defined
 	 */
 	public function test_theme_version_constant() {
-		$this->assertTrue( defined( '{{theme_slug|upper}}_VERSION' ) );
-		$this->assertNotEmpty( constant( '{{theme_slug|upper}}_VERSION' ) );
+		$this->assertTrue( defined( 'MA_THEME_VERSION' ) );
+		$this->assertNotEmpty( constant( 'MA_THEME_VERSION' ) );
 	}
 
 	/**

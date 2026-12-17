@@ -34,14 +34,14 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '20'
+                  node-version: '24'
                   cache: 'npm'
 
             - name: Install dependencies
               run: npm ci
 
             - name: Run tests with coverage
-              run: npm run test:unit -- --coverage
+              run: npm run test:js -- --coverage
 
             - name: Upload coverage to Codecov
               uses: codecov/codecov-action@v4
@@ -110,7 +110,7 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '20'
+                  node-version: '24'
                   cache: 'npm'
 
             - name: Install dependencies
@@ -152,7 +152,7 @@ jobs:
 
             - name: Run size-limit check
               run: |
-                  if npm run size 2>/dev/null; then
+                  if npm run size-limit 2>/dev/null; then
                     echo "✅ Bundle size within limits"
                   else
                     echo "::warning::Bundle size check not configured"
@@ -169,7 +169,7 @@ jobs:
             - name: Setup Node.js
               uses: actions/setup-node@v4
               with:
-                  node-version: '20'
+                  node-version: '24'
                   cache: 'npm'
 
             - name: Install dependencies

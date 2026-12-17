@@ -37,7 +37,7 @@ Tools that analyze code for errors, enforce standards, and maintain consistency.
 
 | Tool | Purpose | Config File | Documentation |
 |------|---------|-------------|---------------|
-| **ESLint** | JavaScript linting and code quality | `.eslint.config.cjs` | [ESLint Guide](config/eslint.md) |
+| **ESLint** | JavaScript linting and code quality | `.eslintrc.js` | [ESLint Guide](config/eslint.md) |
 | **Stylelint** | CSS/SCSS linting and standards | `.stylelint.config.cjs` | [Stylelint Guide](config/stylelint.md) |
 | **Prettier** | Code formatting for JS, CSS, JSON, etc. | `package.json` | [Prettier Guide](config/prettier.md) |
 | **npm-package-json-lint** | Package.json validation | `.npmpackagejsonlintrc.json` | [npm-package-json-lint Guide](config/npm-package-json-lint.md) |
@@ -91,7 +91,7 @@ npm run test:e2e           # Run E2E tests
 
 ```
 block-theme-scaffold/
-├── .eslint.config.cjs           # ESLint configuration
+├── .eslintrc.js           # ESLint configuration
 ├── .stylelint.config.cjs        # Stylelint configuration
 ├── .postcss.config.cjs          # PostCSS configuration
 ├── webpack.config.cjs           # Webpack configuration

@@ -95,6 +95,7 @@ class ReportGenerator {
 
 	/**
 	 * Validate report path
+	 * @param {string} filePath
 	 */
 	validatePath(filePath) {
 		const normalizedPath = path
@@ -121,6 +122,7 @@ class ReportGenerator {
 
 	/**
 	 * Ensure directory exists
+	 * @param {string} dirPath
 	 */
 	ensureDirectory(dirPath) {
 		if (!fs.existsSync(dirPath)) {
@@ -131,6 +133,8 @@ class ReportGenerator {
 
 	/**
 	 * Save report to file
+	 * @param {string} filename
+	 * @param {Object} data
 	 */
 	save(filename, data) {
 		this.ensureDirectory(this.reportDir);
@@ -201,7 +205,7 @@ class AgentReportGenerator {
 		const report = {
 			agent: this.agentName,
 			timestamp: new Date().toISOString(),
-			status: status,
+			status,
 			summary: `Agent completed with ${this.artifacts.length} artifacts`,
 			metrics: {
 				filesCreated: this.artifacts.filter(
@@ -210,7 +214,7 @@ class AgentReportGenerator {
 				filesModified: this.artifacts.filter(
 					(a) => a.operation === 'modified'
 				).length,
-				duration: duration,
+				duration,
 				errors: this.errors.length,
 				warnings: this.warnings.length,
 			},
@@ -506,19 +510,20 @@ function generateSummary() {
 
 /**
  * Archive old reports
+ * @param {number} daysOld
  */
 function archiveReports(daysOld = 30) {
 	header(`Archiving Reports Older Than ${daysOld} Days`);
 
 	const rootDir = path.resolve(__dirname, '..');
 	const reportsDir = path.join(rootDir, '.github', 'reports');
-	const archiveDir = path.join(reportsDir, 'archived');
 
 	if (!fs.existsSync(reportsDir)) {
 		warning('No reports directory found');
 		return;
 	}
 
+	const archiveDir = path.join(reportsDir, 'archived');
 	if (!fs.existsSync(archiveDir)) {
 		fs.mkdirSync(archiveDir, { recursive: true });
 	}
@@ -692,6 +697,7 @@ function main() {
 			case 'validate':
 				const isValid = validateReports();
 				process.exit(isValid ? 0 : 1);
+				break;
 
 			case 'help':
 			case '--help':

@@ -29,10 +29,6 @@
  *   npm run agent:dev-assistant
  */
 
-const fs = require('fs');
-const path = require('path');
-const readline = require('readline');
-
 // Color output helpers
 const colors = {
 	reset: '\x1b[0m',
@@ -57,10 +53,6 @@ function success(...args) {
 	log(colors.green, '✅', ...args);
 }
 
-function warning(...args) {
-	log(colors.yellow, '⚠️ ', ...args);
-}
-
 function info(...args) {
 	log(colors.blue, 'ℹ️ ', ...args);
 }
@@ -80,6 +72,7 @@ let currentMode = 'general';
 
 /**
  * Display main help information
+ * @param {string} topic
  */
 function showHelp(topic = null) {
 	if (topic) {
@@ -131,6 +124,7 @@ function showHelp(topic = null) {
 
 /**
  * Show topic-specific help
+ * @param {string} topic
  */
 function showTopicHelp(topic) {
 	header(
@@ -295,6 +289,7 @@ styles/
 
 /**
  * Pattern help and generation
+ * @param {string} type
  */
 function patternHelp(type = null) {
 	header(`Development Assistant - Pattern Help`);
@@ -428,6 +423,7 @@ function patternHelp(type = null) {
 
 /**
  * Template help and generation
+ * @param {string} name
  */
 function templateHelp(name = null) {
 	header('Development Assistant - Template Help');
@@ -458,6 +454,7 @@ function templateHelp(name = null) {
 
 /**
  * Styles help
+ * @param {string} type
  */
 function stylesHelp(type = null) {
 	header('Development Assistant - Styles Help');
@@ -482,6 +479,7 @@ function stylesHelp(type = null) {
 
 /**
  * JavaScript help
+ * @param {string} type
  */
 function jsHelp(type = null) {
 	header('Development Assistant - JavaScript Help');
@@ -506,6 +504,7 @@ function jsHelp(type = null) {
 
 /**
  * Testing help
+ * @param {string} type
  */
 function testingHelp(type = null) {
 	header('Development Assistant - Testing Help');
@@ -560,6 +559,7 @@ function buildHelp() {
 
 /**
  * Switch development mode
+ * @param {string} mode
  */
 function switchMode(mode) {
 	const validModes = [

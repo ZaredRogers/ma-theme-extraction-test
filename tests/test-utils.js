@@ -96,8 +96,8 @@ class TestLogger {
 
 /**
  * Retry a test operation with exponential backoff
- * @param operation
- * @param options
+ * @param {Function} operation
+ * @param {Object}   options
  */
 async function retryOperation(operation, options = {}) {
 	const {
@@ -144,8 +144,8 @@ async function retryOperation(operation, options = {}) {
 
 /**
  * Safe file operation wrapper with error handling
- * @param operation
- * @param errorHandler
+ * @param {Function} operation
+ * @param {Function} errorHandler
  */
 function safeFileOperation(operation, errorHandler = null) {
 	try {
@@ -170,10 +170,10 @@ function safeFileOperation(operation, errorHandler = null) {
 
 /**
  * Assert with detailed error logging
- * @param condition
- * @param message
- * @param logger
- * @param details
+ * @param {boolean} condition
+ * @param {string}  message
+ * @param {Object}  logger
+ * @param {Object}  details
  */
 function assertWithLog(condition, message, logger, details) {
 	if (!condition) {
@@ -189,8 +189,8 @@ function assertWithLog(condition, message, logger, details) {
 
 /**
  * Measure test execution time
- * @param fn
- * @param logger
+ * @param {Function} fn
+ * @param {Object}   logger
  */
 function measureExecutionTime(fn, logger) {
 	const start = Date.now();
@@ -216,8 +216,8 @@ function measureExecutionTime(fn, logger) {
 
 /**
  * Validate test environment
- * @param requirements
- * @param logger
+ * @param {Object} requirements
+ * @param {Object} logger
  */
 function validateTestEnvironment(requirements, logger) {
 	const issues = [];
@@ -265,9 +265,9 @@ function validateTestEnvironment(requirements, logger) {
 
 /**
  * Create a test context with cleanup
- * @param setup
- * @param cleanup
- * @param logger
+ * @param {Function} setup
+ * @param {Function} cleanup
+ * @param {Object}   logger
  */
 function createTestContext(setup, cleanup, logger) {
 	const context = {

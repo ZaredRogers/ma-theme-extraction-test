@@ -16,8 +16,6 @@
  */
 
 const readline = require('readline');
-const { spawn } = require('child_process');
-const path = require('path');
 
 // Import shared configuration schema and validators
 const {

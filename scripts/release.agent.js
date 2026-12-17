@@ -164,19 +164,13 @@ function checkVersionConsistency() {
 				'pass'
 			);
 			return { success: true, version };
-		} else {
-			error('Version mismatch detected:');
-			Object.entries(versions).forEach(([file, ver]) => {
-				console.log(`  ${file}: ${ver}`);
-			});
-			addResult(
-				'critical',
-				'version',
-				'Version files do not match',
-				'fail'
-			);
-			return { success: false, versions };
 		}
+		error('Version mismatch detected:');
+		Object.entries(versions).forEach(([file, ver]) => {
+			console.log(`  ${file}: ${ver}`);
+		});
+		addResult('critical', 'version', 'Version files do not match', 'fail');
+		return { success: false, versions };
 	} catch (err) {
 		error(`Failed to check versions: ${err.message}`);
 		addResult(
@@ -316,7 +310,9 @@ function checkDocumentation() {
 				`## \\[${currentVersion}\\] - \\d{4}-\\d{2}-\\d{2}`
 			);
 			if (versionEntryPattern.test(changelogContent)) {
-				success(`CHANGELOG.md includes release entry for ${currentVersion}`);
+				success(
+					`CHANGELOG.md includes release entry for ${currentVersion}`
+				);
 				addResult(
 					'critical',
 					'docs',
@@ -376,11 +372,10 @@ function testThemeGeneration() {
 		success('Theme generation: PASSED');
 		addResult('critical', 'generation', 'Theme generation works', 'pass');
 		return true;
-	} else {
-		error('Theme generation: FAILED');
-		addResult('critical', 'generation', 'Theme generation failed', 'fail');
-		return false;
 	}
+	error('Theme generation: FAILED');
+	addResult('critical', 'generation', 'Theme generation failed', 'fail');
+	return false;
 }
 
 // Security audit
@@ -399,29 +394,22 @@ function runSecurityAudit() {
 			'pass'
 		);
 		return true;
-	} else {
-		const output = result.output || '';
-		if (output.includes('found 0 vulnerabilities')) {
-			success('Security audit: No vulnerabilities');
-			addResult(
-				'critical',
-				'security',
-				'No vulnerabilities found',
-				'pass'
-			);
-			return true;
-		} else {
-			error('Security audit: Vulnerabilities found');
-			console.log(output);
-			addResult(
-				'critical',
-				'security',
-				'High/critical vulnerabilities found',
-				'fail'
-			);
-			return false;
-		}
 	}
+	const output = result.output || '';
+	if (output.includes('found 0 vulnerabilities')) {
+		success('Security audit: No vulnerabilities');
+		addResult('critical', 'security', 'No vulnerabilities found', 'pass');
+		return true;
+	}
+	error('Security audit: Vulnerabilities found');
+	console.log(output);
+	addResult(
+		'critical',
+		'security',
+		'High/critical vulnerabilities found',
+		'fail'
+	);
+	return false;
 }
 
 // Generate full report
@@ -518,7 +506,9 @@ function generateReport() {
 		console.log(
 			'1. Run quality checks: npm run format && npm run test && npm run test:dry-run:all && npm audit'
 		);
-		console.log(`2. Create release branch: git checkout -b release/${releaseVersion}`);
+		console.log(
+			`2. Create release branch: git checkout -b release/${releaseVersion}`
+		);
 		console.log(
 			`3. Commit: git commit -am "chore: prepare release v${releaseVersion}"`
 		);
@@ -606,8 +596,8 @@ function main() {
 
 // Run main function
 if (require.main === module) {
-	const success = main();
-	process.exit(success ? 0 : 1);
+	const ok = main();
+	process.exit(ok ? 0 : 1);
 }
 
 module.exports = {

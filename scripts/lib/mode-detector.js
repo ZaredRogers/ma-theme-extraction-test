@@ -41,8 +41,8 @@ function parseArguments(args) {
 /**
  * Detect which mode the script is being run in
  *
- * @param {string[]} args - Process argv.slice(2)
- * @param {boolean} hasStdin - Whether stdin is available (piped data)
+ * @param {string[]} args     - Process argv.slice(2)
+ * @param {boolean}  hasStdin - Whether stdin is available (piped data)
  * @return {string} Mode name: 'help', 'schema', 'validate', 'json-stdin', 'json-config', or 'cli'
  */
 function detectMode(args, hasStdin = false) {
@@ -109,7 +109,7 @@ function getModeDescription(mode) {
 /**
  * Validate that provided arguments are appropriate for the detected mode
  *
- * @param {string} mode - Detected mode
+ * @param {string} mode   - Detected mode
  * @param {Object} argMap - Parsed arguments
  * @return {Object} Validation result: { valid: boolean, error: string|null }
  */
@@ -154,7 +154,7 @@ function validateModeArguments(mode, argMap) {
 /**
  * Format mode information for logging/debugging
  *
- * @param {string} mode - Mode name
+ * @param {string} mode   - Mode name
  * @param {Object} argMap - Parsed arguments
  * @return {string} Formatted mode info
  */

@@ -42,8 +42,8 @@ function getPackageData() {
 
 /**
  * Run command and handle errors
- * @param command
- * @param options
+ * @param {string} command
+ * @param {Object} options
  */
 function runCommand(command, options = {}) {
 	try {
@@ -215,7 +215,7 @@ function initDev() {
 
 /**
  * Validate version format
- * @param version
+ * @param {string} version
  */
 function validateVersion(version) {
 	// Remove any whitespace
@@ -252,7 +252,7 @@ function validateVersion(version) {
 
 /**
  * Update theme version
- * @param newVersion
+ * @param {string} newVersion
  */
 function updateVersion(newVersion) {
 	if (!newVersion) {

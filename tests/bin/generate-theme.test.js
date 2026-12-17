@@ -44,8 +44,12 @@ describe('generate-theme.js', () => {
 
 		test('script should be executable', () => {
 			try {
-				const stats = fs.statSync(generateScript);
-				const isExecutable = (stats.mode & 0o111) !== 0;
+				let isExecutable = true;
+				try {
+					fs.accessSync(generateScript, fs.constants.X_OK);
+				} catch {
+					isExecutable = false;
+				}
 				expect(isExecutable || process.platform === 'win32').toBe(true);
 			} catch (error) {
 				console.warn(`Executable check skipped: ${error.message}`);
@@ -58,7 +62,7 @@ describe('generate-theme.js', () => {
 			try {
 				const cmd = `node ${generateScript} --slug "../evil" --name "Test"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have thrown error for path traversal');
+				throw new Error('Should have thrown error for path traversal');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('path traversal');
@@ -86,7 +90,7 @@ describe('generate-theme.js', () => {
 			try {
 				const cmd = `node ${generateScript} --slug "test-theme" --author_uri "not-a-url"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have thrown error for invalid URL');
+				throw new Error('Should have thrown error for invalid URL');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('Invalid URL');
@@ -97,7 +101,7 @@ describe('generate-theme.js', () => {
 			try {
 				const cmd = `node ${generateScript} --slug "test-theme" --version "invalid"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have thrown error for invalid version');
+				throw new Error('Should have thrown error for invalid version');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain(
@@ -164,7 +168,9 @@ describe('generate-theme.js', () => {
 
 				const cmd = `node ${generateScript} --slug "test-theme" --name "Test Theme"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have thrown error for existing directory');
+				throw new Error(
+					'Should have thrown error for existing directory'
+				);
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('already exists');
@@ -328,7 +334,7 @@ describe('generate-theme.js', () => {
 			try {
 				const cmd = `node ${generateScript} --slug "../invalid" --name "Test"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have failed');
+				throw new Error('Should have failed');
 			} catch (error) {
 				expect(error.stderr.toString().length).toBeGreaterThan(0);
 				expect(error.stderr.toString()).toContain('Error');
@@ -362,7 +368,9 @@ describe('generate-theme.js', () => {
 						fs.chmodSync(parentDir, 0o444);
 						const cmd = `node ${generateScript} --slug "test-theme" --name "Test Theme"`;
 						execSync(cmd, { stdio: 'pipe' });
-						fail('Should have failed with permission error');
+						throw new Error(
+							'Should have failed with permission error'
+						);
 					}
 				} finally {
 					if (process.platform !== 'win32') {
@@ -410,7 +418,7 @@ describe('generate-theme.js', () => {
 			try {
 				const cmd = `node ${generateScript} --slug "test-theme" --author_uri "javascript:alert(1)"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have rejected javascript: protocol');
+				throw new Error('Should have rejected javascript: protocol');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('protocol');
@@ -421,7 +429,7 @@ describe('generate-theme.js', () => {
 			try {
 				const cmd = `node ${generateScript} --slug "../../etc/passwd" --name "Test"`;
 				execSync(cmd, { stdio: 'pipe' });
-				fail('Should have rejected path traversal');
+				throw new Error('Should have rejected path traversal');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('path traversal');

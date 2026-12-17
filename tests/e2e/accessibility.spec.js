@@ -40,7 +40,7 @@ test.describe('Theme Accessibility Tests', () => {
 		// Tab through navigation
 		await page.keyboard.press('Tab');
 		const firstFocusable = await page.evaluate(
-			() => document.activeElement?.tagName
+			() => document.querySelector(':focus')?.tagName
 		);
 		expect(firstFocusable).toBeTruthy();
 

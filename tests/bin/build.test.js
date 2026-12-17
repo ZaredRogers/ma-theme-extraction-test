@@ -84,8 +84,12 @@ describe('build.js', () => {
 
 		test('script should be executable', () => {
 			try {
-				const stats = fs.statSync(buildScript);
-				const isExecutable = (stats.mode & 0o111) !== 0;
+				let isExecutable = true;
+				try {
+					fs.accessSync(buildScript, fs.constants.X_OK);
+				} catch {
+					isExecutable = false;
+				}
 				expect(isExecutable || process.platform === 'win32').toBe(true);
 			} catch (error) {
 				console.warn(`Executable check skipped: ${error.message}`);
@@ -162,7 +166,7 @@ describe('build.js', () => {
 				setupTestTheme();
 				const cmd = `node ${buildScript} version "invalid"`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have rejected invalid version');
+				throw new Error('Should have rejected invalid version');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain(
@@ -176,7 +180,7 @@ describe('build.js', () => {
 				setupTestTheme();
 				const cmd = `node ${buildScript} version "1.0.0; rm -rf /"`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have rejected malicious input');
+				throw new Error('Should have rejected malicious input');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('invalid characters');
@@ -188,7 +192,7 @@ describe('build.js', () => {
 				setupTestTheme();
 				const cmd = `node ${buildScript} version "1000.0.0"`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have rejected large version');
+				throw new Error('Should have rejected large version');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('less than 1000');
@@ -200,7 +204,7 @@ describe('build.js', () => {
 				setupTestTheme();
 				const cmd = `node ${buildScript} version`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have required version argument');
+				throw new Error('Should have required version argument');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('provide a version');
@@ -235,7 +239,7 @@ describe('build.js', () => {
 
 				const cmd = `node ${buildScript} version 1.0.0`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have failed without package.json');
+				throw new Error('Should have failed without package.json');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('Error');
@@ -276,7 +280,7 @@ describe('build.js', () => {
 
 				const cmd = `node ${buildScript} check`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have failed with error exit code');
+				throw new Error('Should have failed with error exit code');
 			} catch (error) {
 				expect(error.status).toBe(1);
 			}
@@ -306,7 +310,7 @@ describe('build.js', () => {
 				setupTestTheme();
 				const cmd = `node ${buildScript} version "1.0.0 && echo 'injected'"`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have rejected command injection');
+				throw new Error('Should have rejected command injection');
 			} catch (error) {
 				expect(error.status).toBe(1);
 			}
@@ -317,7 +321,7 @@ describe('build.js', () => {
 				setupTestTheme();
 				const cmd = `node ${buildScript} version "1.0.0|ls"`;
 				execSync(cmd, { stdio: 'pipe', cwd: testDir });
-				fail('Should have rejected shell metacharacters');
+				throw new Error('Should have rejected shell metacharacters');
 			} catch (error) {
 				expect(error.status).toBe(1);
 				expect(error.stderr.toString()).toContain('invalid characters');
